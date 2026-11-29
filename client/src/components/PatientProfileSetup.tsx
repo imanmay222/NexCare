@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { API_URL } from "../config/api";
 
 interface FirstTimeProfileModalProps {
     open: boolean;
@@ -28,7 +29,7 @@ export default function FirstTimeProfileModal({
         try {
             setLoading(true);
             const response = await axios.patch(
-                "http://localhost:8090/patient/updatePatientProfile",
+                `${API_URL}/patient/updatePatientProfile`,
                 formData,
                 {
                     withCredentials: true,

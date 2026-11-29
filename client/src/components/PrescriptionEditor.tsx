@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
+import { API_URL } from '../config/api';
 import {
     X,
     Pill,
@@ -384,7 +385,7 @@ export default function PrescriptionEditor({
 
         try {
             const response = await axios.post(
-                `http://localhost:8090/doctor/saveDraftPrescription/${appointmentId}`,
+                `${API_URL}/doctor/saveDraftPrescription/${appointmentId}`,
                 payload,
                 { withCredentials: true }
             );
@@ -428,7 +429,7 @@ export default function PrescriptionEditor({
 
         try {
             const response = await axios.post(
-                'http://localhost:8090/doctor/addPrescription',
+                `${API_URL}/doctor/addPrescription`,
                 payload,
                 { withCredentials: true }
             );

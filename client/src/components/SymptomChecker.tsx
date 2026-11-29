@@ -23,6 +23,7 @@ import {
   Axis3DIcon
 } from 'lucide-react';
 import axios from 'axios';
+import { API_URL } from '../config/api';
 interface User {
   id: string;
   name: string;
@@ -178,7 +179,7 @@ export function SymptomChecker({ user, language, isOnline }: SymptomCheckerProps
     // };
 
     try {
-      const resp = await axios.post('http://localhost:8090/patient/symptomChecker', { symptoms }, { withCredentials: true });
+      const resp = await axios.post(`${API_URL}/patient/symptomChecker`, { symptoms }, { withCredentials: true });
       if (resp?.data?.data) {
         let mockResult = resp.data.data;
         setResult(mockResult);

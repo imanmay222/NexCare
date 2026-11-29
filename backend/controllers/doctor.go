@@ -134,6 +134,7 @@ func GetAppointments(ctx *gin.Context) {
 		ctx.IndentedJSON(500, gin.H{"Message": "Error in fetching upcoming appointment", "success": false})
 		return
 	}
+	defer rows.Close()
 
 	var appointmentData []model.DoctorAppointment
 	for rows.Next() {

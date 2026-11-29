@@ -2,36 +2,44 @@ package util
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log"
 	conn "nexcare/backend/config"
 	"strconv"
 	"strings"
 	"time"
+
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
 )
 
-func GetUserDetails(email_id string) (id string, name string, role string, isOnboarded bool) { // want the isonboarded to be optional 
-
-	q1 := ` select id,name,role from users where email= $1 `
-	err := conn.DB.QueryRow(context.Background(), q1, email_id).Scan(&id, &name, &role)
+func GetUserDetails(email_id string) (id string, name string, role string, genID string, isOnboarded bool, err error) { // want the isonboarded to be optional
+	var genIDPtr *string
+	q1 := `select id, name, role, gen_id from users where email=$1`
+	err = conn.DB.QueryRow(context.Background(), q1, email_id).Scan(&id, &name, &role, &genIDPtr)
 	if err != nil {
-		log.Fatal(err.Error())
+		return "", "", "", "", false, err
+	}
+	if genIDPtr != nil {
+		genID = *genIDPtr
 	}
 
-	if(role == "doctor"){
-		// check if id is present in doctors table
-		q2 := ` select d_id from doctor where d_id=$1 `
-		err = conn.DB.QueryRow(context.Background(), q2, id).Scan(&id)
-		if err == pgx.ErrNoRows {
+	if role == "doctor" {
+		// check if id is present in doctors table (without mutating id)
+		var docID string
+		q2 := `select d_id from doctor where d_id=$1`
+		err = conn.DB.QueryRow(context.Background(), q2, id).Scan(&docID)
+		if errors.Is(err, pgx.ErrNoRows) {
 			log.Printf("Doctor with id %s not found in doctor table", id)
-			return id, name, role, false
-		}else{
-			return id, name, role, true
+			return id, name, role, genID, false, nil
 		}
+		if err != nil {
+			return "", "", "", "", false, err
+		}
+		return id, name, role, genID, true, nil
 	}
-	return id, name, role, false
+	return id, name, role, genID, false, nil
 }
 
 func DeleteRefreshToken(ctx *gin.Context, refresh_token string) {

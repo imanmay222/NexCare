@@ -11,6 +11,7 @@ import { ScrollArea } from "./ui/scroll-area";
 import { ClipboardList, ShieldAlert, Pill, Activity, UserCog } from "lucide-react";
 import axios from "axios";
 import { useError } from "./ui/Toast";
+import { API_URL } from "../config/api";
 
 interface EditProfileProps {
     isOpen: boolean;
@@ -80,7 +81,7 @@ export const EditClinicalProfile = ({ isOpen, onClose, patientId, oldHealthRecor
 
     const updateClinicalProfile = () => {
         if (!isNew) {
-            axios.put("http://localhost:8090/doctor/updatePatientMedicalRecords", {
+            axios.put(`${API_URL}/doctor/updatePatientMedicalRecords`, {
                 name: oldHealthRecord.name,
                 age: oldHealthRecord.age,
                 gender: oldHealthRecord.gender,
@@ -121,7 +122,7 @@ export const EditClinicalProfile = ({ isOpen, onClose, patientId, oldHealthRecor
                 }
             });
         } else
-            axios.post("http://localhost:8090/doctor/addPatientMedicalRecords", {
+            axios.post(`${API_URL}/doctor/addPatientMedicalRecords`, {
                 name: oldHealthRecord.name,
                 age: oldHealthRecord.age,
                 gender: oldHealthRecord.gender,

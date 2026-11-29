@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { API_URL } from '../config/api';
 import { Button } from './ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
@@ -76,7 +77,7 @@ export function PatientDashboard({ user, onLogout, language, isOnline }: Patient
   //Fetch the gen_id  and print the user's gen_id.
   useEffect(() => {
     let fetchUSerDetails = async () => {
-      let response = await axios.get("http://localhost:8090/users/me", {
+      let response = await axios.get(`${API_URL}/users/me`, {
         withCredentials: true
       });
       let userData = response.data.data;
@@ -98,7 +99,7 @@ export function PatientDashboard({ user, onLogout, language, isOnline }: Patient
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   useEffect(() => {
     let fetchappointmentData = async () => {
-      let response = await axios.get("http://localhost:8090/patient/getAppointment", {
+      let response = await axios.get(`${API_URL}/patient/getAppointment`, {
         withCredentials: true
       });
       console.log(response.data.data);
@@ -112,7 +113,7 @@ export function PatientDashboard({ user, onLogout, language, isOnline }: Patient
   useEffect(() => {
     const fetchLatestHealthMetrics = async () => {
       try {
-        const response = await axios.get("http://localhost:8090/patient/getlatesthealthmetrics", {
+        const response = await axios.get(`${API_URL}/patient/getlatesthealthmetrics`, {
           withCredentials: true
         });
         if (response.data?.data != null) {

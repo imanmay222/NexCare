@@ -47,6 +47,7 @@ func GetDoctorInfo(ctx *gin.Context) {
 		ctx.IndentedJSON(500, gin.H{"Message": err.Error(), "success": false})
 		return
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var doc model.DoctorInfo
@@ -68,6 +69,7 @@ func GetAppointment(ctx *gin.Context) {
 		ctx.IndentedJSON(500, gin.H{"Message": "Error in fetching upcoming appointment", "success": false})
 		return
 	}
+	defer rows.Close()
 
 	var appointmentData []model.Appointment
 	for rows.Next() {
@@ -88,9 +90,10 @@ func GetAppointment(ctx *gin.Context) {
 // fetch all the boookings for that particular date.
 func GetAllAppointmentDetails(ctx *gin.Context) {
 	//get the upcoming appointment details for patients
-	date, err := time.Parse("2006-01-02", "2026-06-11")
+	dateStr := ctx.DefaultQuery("date", time.Now().Format("2006-01-02"))
+	date, err := time.Parse("2006-01-02", dateStr)
 	if err != nil {
-		ctx.IndentedJSON(500, gin.H{"Message": "Invalid date format", "success": false})
+		ctx.IndentedJSON(400, gin.H{"Message": "Invalid date format", "success": false})
 		return
 	}
 	// userID := ctx.GetString("userID")
@@ -101,6 +104,7 @@ func GetAllAppointmentDetails(ctx *gin.Context) {
 		ctx.IndentedJSON(500, gin.H{"Message": "Error in fetching all appointment details", "success": false})
 		return
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var t time.Time
@@ -168,6 +172,7 @@ func GetHealthMetrics(ctx *gin.Context) {
 		ctx.IndentedJSON(500, gin.H{"Message": err.Error(), "success": false})
 		return
 	}
+	defer rows.Close()
 	//if no error
 	var HealthMetrics_Data []model.Health_Metrics
 	for rows.Next() {
@@ -189,6 +194,7 @@ func GetHealthSummary(ctx *gin.Context) {
 		ctx.IndentedJSON(500, gin.H{"Message": err.Error(), "success": false})
 		return
 	}
+	defer rows.Close()
 	var summary []model.HealthSummary
 	for rows.Next() {
 		var contactData []byte
@@ -199,6 +205,7 @@ func GetHealthSummary(ctx *gin.Context) {
 			err := json.Unmarshal(contactData, &summ.Contact)
 			if err != nil {
 				fmt.Println("Error occured at Contact unmarshal : ", err.Error())
+				ctx.IndentedJSON(500, gin.H{"Message": "Error decoding contact data", "success": false})
 				return
 			}
 		}
@@ -206,6 +213,7 @@ func GetHealthSummary(ctx *gin.Context) {
 			err := json.Unmarshal(menstrualData, &summ.Menstrual_History)
 			if err != nil {
 				fmt.Println("Error occured in menstrual unmarshal : ", err.Error())
+				ctx.IndentedJSON(500, gin.H{"Message": "Error decoding menstrual history", "success": false})
 				return
 			}
 		}
@@ -357,6 +365,7 @@ func GetLabResults(ctx *gin.Context) {
 		ctx.IndentedJSON(500, gin.H{"Message": "Error in fetching lab result", "success": false})
 		return
 	}
+	defer row.Close()
 	var results []model.LabResult
 	var rawjson []byte
 	for row.Next() {
@@ -403,6 +412,7 @@ func SymptomChecker(ctx *gin.Context) {
 	err = json.Unmarshal([]byte(resp), &result)
 	if err != nil {
 		fmt.Println("Error unmarshaling :", err)
+		ctx.IndentedJSON(http.StatusInternalServerError, gin.H{"Message": "Error parsing symptom analysis", "success": false})
 		return
 	}
 	// fmt.Println("Symptom Checker Result : ", result)
@@ -419,6 +429,7 @@ func GetLatestHealthMetrics(ctx *gin.Context) {
 		ctx.IndentedJSON(http.StatusInternalServerError, gin.H{"Message": "Error in fetching latest health metrics", "success": false})
 		return
 	}
+	defer row.Close()
 	var latestMetrics model.Health_Metrics
 	for row.Next() {
 		err := row.Scan(&latestMetrics.Id, &latestMetrics.Bp, &latestMetrics.Temp, &latestMetrics.Heart_Rate, &latestMetrics.Weight, &latestMetrics.Height, &latestMetrics.Spo2, &latestMetrics.Created_At)

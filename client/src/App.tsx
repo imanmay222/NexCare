@@ -36,13 +36,14 @@ import { DoctorOnboarding } from "./components/DoctorProfileSetup";
 import { useError } from "./components/ui/Toast";
 import axios from "axios";
 import ConsultationRoom from "./components/ConsultationRoom";
+import { API_URL } from "./config/api";
 
 interface User {
   id: string;
   name: string;
   role: 'patient' | 'doctor' | 'pharmacy';
   email: string;
-  gen_id: "PX-001MC26";
+  gen_id?: string;
   profileURL?: string;
   language: 'en' | 'hi' | 'pa';
   age?: number;
@@ -91,7 +92,7 @@ export default function App() {
       document.cookie = `language=${lang}; path=/; max-age=31536000`; // Update cookie to ensure it persists
     // Check if users exists and set the USER
     axios
-      .get("http://localhost:8090/users/me", {
+      .get(`${API_URL}/users/me`, {
         withCredentials: true,
       })
       .then(async (res) => {
@@ -103,13 +104,13 @@ export default function App() {
             // Check for doctor's on boarding..
             try {
               const res = await axios.get(
-                "http://localhost:8090/doctor/getInfo",
+                `${API_URL}/doctor/getInfo`,
                 { withCredentials: true }
               );
               const data_: any = await res.data;
               if (res.status === 200) {
                 setUser({ ...userData, isOnBoarded: data_.isOnBoarded });
-                setDoctorData(data_.data);
+                if (data_.data) setDoctorData(data_.data);
               } else {
                 showToast(data_.Message, data_.success);
               }
@@ -121,7 +122,11 @@ export default function App() {
         }
       })
       .catch((err) => {
-        console.error("Error fetching user data:", err);
+        if (axios.isAxiosError(err) && !err.response) {
+          showToast("Cannot reach backend server. Ensure the API server is running.", false);
+        } else if (!axios.isAxiosError(err) || err.response?.status !== 401) {
+          console.error("Error fetching user data:", err);
+        }
       })
       .finally(() => setIsLoading(false));
     const handleOnline = () => setIsOnline(true);
@@ -171,8 +176,27 @@ export default function App() {
 
   const t = translations[language];
 
+  const handleLogin = async (loggedInUser: User) => {
+    if (loggedInUser.role === "doctor") {
+      try {
+        const res = await axios.get(`${API_URL}/doctor/getInfo`, {
+          withCredentials: true,
+        });
+        const data_: any = res.data;
+        if (res.status === 200) {
+          setUser({ ...loggedInUser, isOnBoarded: data_.isOnBoarded });
+          if (data_.data) setDoctorData(data_.data);
+          return;
+        }
+      } catch (err) {
+        console.error("Error fetching doctor onboarding status:", err);
+      }
+    }
+    setUser(loggedInUser);
+  };
+
   const logout = async () => {
-    const res = await axios.post("http://localhost:8090/users/logout", {}, { withCredentials: true })
+    const res = await axios.post(`${API_URL}/users/logout`, {}, { withCredentials: true })
     if (res.status === 200)
       setUser(null);
     else {
@@ -186,7 +210,7 @@ export default function App() {
       data.name = user?.name as string;
       console.log("Adding Doctor Profile Data:", data);
       const res = await axios.post(
-        "http://localhost:8090/doctor/addProfileData",
+        `${API_URL}/doctor/addProfileData`,
         data,
         { withCredentials: true }
       );
@@ -243,10 +267,10 @@ export default function App() {
         } else if (!user.isOnBoarded) {
           return (
             <DoctorOnboarding
-              onComplete={(data) => {
+              onComplete={async (data) => {
                 data.languages = data.languages.join(",");
                 data.consultation_fee = data.fee;
-                addProfileData(data);
+                await addProfileData(data);
                 setDoctorData(data);
                 setUser({ ...user, isOnBoarded: true });
               }}
@@ -269,7 +293,7 @@ export default function App() {
       default:
         return (
           <LoginScreen
-            onLogin={setUser}
+            onLogin={handleLogin}
             language={language}
             setLanguage={setLanguage}
             isLoading={isLoading}
@@ -365,7 +389,7 @@ export default function App() {
           <Card className="shadow-lg">
             <CardContent className="p-8">
               <LoginScreen
-                onLogin={setUser}
+                onLogin={handleLogin}
                 language={language}
                 setLanguage={setLanguage}
                 isLoading={isLoading}

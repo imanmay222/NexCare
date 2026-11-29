@@ -21,6 +21,7 @@ import {
   LoaderCircle
 } from 'lucide-react';
 import axios from 'axios';
+import { API_URL } from '../config/api';
 import { useEffect } from 'react';
 import {
   Dialog,
@@ -314,7 +315,7 @@ export function HealthRecords({ user, language, isOnline }: HealthRecordsProps) 
   useEffect(() => {
     let fetchapi1 = async () => {
       try {
-        let response = await axios.get(`http://localhost:8090/patient/labResults`, {
+        let response = await axios.get(`${API_URL}/patient/labResults`, {
           withCredentials: true
         });
         let data = response.data.data;
@@ -373,7 +374,7 @@ export function HealthRecords({ user, language, isOnline }: HealthRecordsProps) 
     let fetchapi2 = async () => {
       try {
         const response = await axios.get<ConsultationResponse>(
-          `http://localhost:8090/patient/consultationdata`,
+          `${API_URL}/patient/consultationdata`,
           { withCredentials: true }
         );
         const data = response.data.data ?? [];
@@ -419,7 +420,7 @@ export function HealthRecords({ user, language, isOnline }: HealthRecordsProps) 
     // Simulate API call
     let fetchData = async () => {
       try {
-        const response = await axios.get(`http://localhost:8090/patient/healthmetrics`, {
+        const response = await axios.get(`${API_URL}/patient/healthmetrics`, {
           withCredentials: true
         });
         let data = response.data.data;
@@ -447,7 +448,7 @@ export function HealthRecords({ user, language, isOnline }: HealthRecordsProps) 
   //fetch the details for Medcial Summary.
   useEffect(() => {
     let fetchMedicalSummary = async () => {
-      let response = await axios.get(`http://localhost:8090/patient/healthsummary`, {
+      let response = await axios.get(`${API_URL}/patient/healthsummary`, {
         withCredentials: true
       });
       let data = response.data.data[0];
@@ -501,7 +502,7 @@ export function HealthRecords({ user, language, isOnline }: HealthRecordsProps) 
 
     try {
       const response = await axios.get<Blob>(
-        `http://localhost:8090/patient/prescription/${encodeURIComponent(prescription.a_id)}/pdf`,
+        `${API_URL}/patient/prescription/${encodeURIComponent(prescription.a_id)}/pdf`,
         { withCredentials: true, responseType: 'blob' }
       );
       const objectURL = URL.createObjectURL(response.data);

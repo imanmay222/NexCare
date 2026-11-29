@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
@@ -6,6 +6,7 @@ import { RadioGroup, RadioGroupItem } from './ui/radio-group';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { User, Stethoscope, Building2, Mail, Shield } from 'lucide-react';
 import { useError } from './ui/Toast';
+import { API_URL } from '../config/api';
 
 
 interface User {
@@ -13,7 +14,7 @@ interface User {
   name: string;
   role: 'patient' | 'doctor' | 'pharmacy';
   email: string;
-  gen_id: "PX-001MC26";
+  gen_id?: string;
   profileURL?: string;
   language: 'en' | 'hi' | 'pa';
   age?: number;
@@ -38,8 +39,27 @@ export function LoginScreen({ onLogin, language, setLanguage, isLoading, setIsLo
   const [otp, setOtp] = useState('');
   const [isOtpSent, setIsOtpSent] = useState(false);
   const [isReSendOtp, setIsReSendOtp] = useState(false);
+  const resendTimerRef = useRef<number | null>(null);
 
   const { showToast } = useError();
+
+  useEffect(() => {
+    return () => {
+      if (resendTimerRef.current !== null) {
+        window.clearTimeout(resendTimerRef.current);
+      }
+    };
+  }, []);
+
+  const resetOtpState = () => {
+    if (resendTimerRef.current !== null) {
+      window.clearTimeout(resendTimerRef.current);
+      resendTimerRef.current = null;
+    }
+    setIsOtpSent(false);
+    setIsReSendOtp(false);
+    setOtp('');
+  };
 
 
 
@@ -110,32 +130,38 @@ export function LoginScreen({ onLogin, language, setLanguage, isLoading, setIsLo
 
   const getOTP = async (e: any) => {
     e.preventDefault();
-    if (!isValid(email) && (!isLogin ? name.length == 0 : true)) {
+    const trimmedEmail = email.trim();
+    if (!isValid(trimmedEmail) || (!isLogin && name.trim().length === 0)) {
       showToast("Enter details properly", false);
-      return
+      return;
     }
+    if (resendTimerRef.current !== null) {
+      window.clearTimeout(resendTimerRef.current);
+      resendTimerRef.current = null;
+    }
+    setIsReSendOtp(false);
     try {
-      setIsLoading(true)
-      setInterval(() => {
-        setIsReSendOtp(true);
-      }, 5000);
+      setIsLoading(true);
       // Get OTP request
-      const response = await fetch('http://localhost:8090/users/otp', {
+      const response = await fetch(`${API_URL}/users/otp`, {
         method: 'POST',
         credentials: "include",
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ email: email, isLogin: isLogin })
-      })
-      const responseData = await response.json();
+        body: JSON.stringify({ email: trimmedEmail, isLogin: isLogin })
+      });
+      const responseData = await response.json().catch(() => ({}));
+      setIsLoading(false);
       if (response.ok) {
-        setIsLoading(false);
         setIsOtpSent(true);
-        showToast(responseData.Message, responseData.success)
+        resendTimerRef.current = window.setTimeout(() => {
+          setIsReSendOtp(true);
+          resendTimerRef.current = null;
+        }, 5000);
+        showToast(responseData.Message || "OTP sent successfully", responseData.success ?? true);
       } else {
-        setIsLoading(false);
-        showToast(responseData.Message, responseData.success)
+        showToast(responseData.Message || "Failed to send OTP", responseData.success ?? false);
       }
     } catch (error) {
       setIsLoading(false);
@@ -146,45 +172,44 @@ export function LoginScreen({ onLogin, language, setLanguage, isLoading, setIsLo
   const validateOTP = async (otp_: string) => {
     // Validate OTP request
     setIsLoading(true);
+    const trimmedEmail = email.trim();
     try {
-      const response = await fetch('http://localhost:8090/users/', {
+      const response = await fetch(`${API_URL}/users/`, {
         method: 'POST',
         credentials: "include",
         headers: {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          email: email,
-          name: name || null,
+          email: trimmedEmail,
+          name: name.trim() || null,
           role: role || null,
           otp: otp_,
           isLogin: isLogin
         })
-      })
-      const responseData = await response.json();
+      });
+      const responseData = await response.json().catch(() => ({}));
       if (response.ok) {
         //backend res
-
         setIsLoading(false);
         if (responseData.Message)
-          showToast(responseData.Message, responseData.success);
+          showToast(responseData.Message, responseData.success ?? true);
         const user: User = {
           id: responseData.id,
           name: responseData.name,
           role: responseData.role,
-          gen_id: "PX-001MC26",
-          email: email,
+          gen_id: responseData.gen_id,
+          email: trimmedEmail,
           language: language,
           isOnBoarded: responseData.isOnboarded
         };
         onLogin(user);
       } else {
-        console.log("Entered here")
         setIsLoading(false);
-        showToast(responseData.Message, responseData.success);
+        showToast(responseData.Message || "OTP verification failed", responseData.success ?? false);
       }
     } catch (error) {
-      setIsLoading(false)
+      setIsLoading(false);
       showToast(`Error occured: ${error}`, false);
     }
   }
@@ -198,7 +223,7 @@ export function LoginScreen({ onLogin, language, setLanguage, isLoading, setIsLo
           <Button
             variant={isLogin ? "default" : "outline"}
             className="flex-1"
-            onClick={() => { setIsOtpSent(false); setIsLogin(true) }}
+            onClick={() => { resetOtpState(); setIsLogin(true); }}
           >
             Login
           </Button>
@@ -206,7 +231,7 @@ export function LoginScreen({ onLogin, language, setLanguage, isLoading, setIsLo
           <Button
             variant={!isLogin ? "default" : "outline"}
             className="flex-1"
-            onClick={() => { setIsOtpSent(false); setIsLogin(false) }}
+            onClick={() => { resetOtpState(); setIsLogin(false); }}
           >
             Sign Up
           </Button>

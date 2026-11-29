@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 
 import axios from 'axios';
+import { API_URL } from '../config/api';
 
 import PrescriptionEditor from './PrescriptionEditor';
 
@@ -383,7 +384,7 @@ export default function ConsultationRoom({
     useEffect(() => {
         const initWebRTC = async () => {
             try {
-                const response = await fetch("http://localhost:8090/patient/fetchTwilioToken");
+                const response = await fetch(`${API_URL}/patient/fetchTwilioToken`, { credentials: 'include' });
                 const data: ICEServersResponse = await response.json();
                 const peerConnection = new RTCPeerConnection({
                     iceServers:data.ice_servers
@@ -719,7 +720,7 @@ export default function ConsultationRoom({
         const fetchPrescriptionData = async () => {
             try {
                 const response = await axios.get(
-                    `http://localhost:8090/doctor/fetchPrescriptionData/${appointmentId}`,
+                    `${API_URL}/doctor/fetchPrescriptionData/${appointmentId}`,
                     { withCredentials: true }
                 );
                 setDraftPrescription(response.data.data);
@@ -736,7 +737,7 @@ export default function ConsultationRoom({
 
             try {
                 const response = await axios.get(
-                    `http://localhost:8090/doctor/getAppointmentDetails/${appointmentId}`,
+                    `${API_URL}/doctor/getAppointmentDetails/${appointmentId}`,
                     { withCredentials: true }
                 );
                 setPatientInfo(response.data.data);

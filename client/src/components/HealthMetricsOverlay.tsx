@@ -8,6 +8,7 @@ import { Label } from "./ui/label";
 import { Activity, Thermometer, Droplets, HeartPulse, Scale, Ruler } from "lucide-react";
 import axios from "axios";
 import { useError } from "./ui/Toast";
+import { API_URL } from "../config/api";
 
 interface HealthMetricsOverlayProps {
     isOpen: boolean;
@@ -41,7 +42,7 @@ export const HealthMetricsOverlay = ({ isOpen, onClose, patientId, oldHealthReco
                 gen_id: patientId
             };
 
-            const res = await axios.post(`http://localhost:8090/doctor/addVitals?gen_id=${patientId}`, vitalsData, { withCredentials: true });
+            const res = await axios.post(`${API_URL}/doctor/addVitals?gen_id=${patientId}`, vitalsData, { withCredentials: true });
 
             if (res.status === 200 && res.data.success) {
                 showToast("Vitals added successfully!", true);

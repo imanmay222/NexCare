@@ -1,18 +1,17 @@
 package util
 
 import (
-	"log"
+	"fmt"
 	"os"
 
-	"github.com/joho/godotenv"
 	"gopkg.in/gomail.v2"
 )
 
+// SendEmail sends an authentication OTP email via Gmail SMTP.
 func SendEmail(to string, otp string) error {
-	err := godotenv.Load()
-	if err != nil {
-		log.Fatal("Error in loading the env's")
-		return err
+	smtpPassword := os.Getenv("GOOGLE_SMTP_APP_PASSWORD")
+	if smtpPassword == "" {
+		return fmt.Errorf("GOOGLE_SMTP_APP_PASSWORD is not configured")
 	}
 
 	m := gomail.NewMessage()
@@ -21,7 +20,7 @@ func SendEmail(to string, otp string) error {
 	m.SetHeader("Subject", "Your OTP for NexCare authentication")
 	m.SetBody("text/html", "Your OTP for NexCare Authentication is: "+otp)
 
-	d := gomail.NewDialer("smtp.gmail.com", 587, "code.rx.official.channel@gmail.com", os.Getenv("GOOGLE_SMTP_APP_PASSWORD"))
+	d := gomail.NewDialer("smtp.gmail.com", 587, "code.rx.official.channel@gmail.com", smtpPassword)
 
 	if err := d.DialAndSend(m); err != nil {
 		return err

@@ -18,16 +18,21 @@ func GenerateOTP() string {
 	return strconv.Itoa(rand.Intn(900000) + 100000)
 }
 
-func StoreRedisOTP(user_id string, otp string) {
+func StoreRedisOTP(user_id string, otp string) error {
 	// store the actual OTP with username
 	err := conn.RedisClient.Set(context.Background(), user_id, otp, time.Minute*5).Err()
 	if err != nil {
-		log.Println("Couldn't Store the OTP ")
-		return
+		log.Println("Couldn't Store the OTP:", err)
+		return err
 	}
 
 	redis_OTP, err := conn.RedisClient.Get(context.Background(), user_id).Result()
-	log.Println("OTP storedin Redis sucessfully--->" + redis_OTP)
+	if err != nil {
+		log.Println("Couldn't verify stored OTP:", err)
+		return err
+	}
+	log.Println("OTP stored in Redis successfully--->" + redis_OTP)
+	return nil
 }
 
 func VerifyOTP(user_id string, otp string) bool {
@@ -43,6 +48,9 @@ func VerifyOTP(user_id string, otp string) bool {
 	}
 
 	if otp == redis_OTP {
+		if delErr := conn.RedisClient.Del(context.Background(), user_id).Err(); delErr != nil {
+			log.Println("Failed to delete used OTP:", delErr)
+		}
 		log.Printf("OTP Verified")
 		return true
 	}
@@ -50,18 +58,19 @@ func VerifyOTP(user_id string, otp string) bool {
 }
 
 func Create_Send_OTP(email_id string, ctx *gin.Context) {
-	//generate OTP
+	// generate OTP
 	actualOTP := GenerateOTP()
-	//Store OTP in Redis
-	StoreRedisOTP(email_id, actualOTP)
+	// store OTP in Redis
+	if err := StoreRedisOTP(email_id, actualOTP); err != nil {
+		ctx.IndentedJSON(500, gin.H{"Message": "Failed to store OTP", "success": false})
+		return
+	}
 
-	//Send the otp by the email
-	// err := SendEmail(email_id, actualOTP)
-	// if err != nil {
-	// 	ctx.IndentedJSON(500, gin.H{"Message": err.Error(), "success": false})
-	// 	return
-	// }
+	// send the OTP by email
+	if err := SendEmail(email_id, actualOTP); err != nil {
+		ctx.IndentedJSON(500, gin.H{"Message": err.Error(), "success": false})
+		return
+	}
 
-	ctx.IndentedJSON(200, gin.H{"Message": "OTP sent sucessfully", "success": true})
-
+	ctx.IndentedJSON(200, gin.H{"Message": "OTP sent successfully", "success": true})
 }
