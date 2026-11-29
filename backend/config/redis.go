@@ -4,8 +4,7 @@ import (
 	"context"
 	"log"
 	"os"
-
-	
+	"time"
 	"github.com/redis/go-redis/v9"
 )
 
@@ -13,19 +12,23 @@ var Ctx = context.Background()
 var RedisClient *redis.Client
 
 func ConnectRedis() {
-	
-	RedisClient = redis.NewClient(&redis.Options{
-		Addr:     os.Getenv("REDIS_URL"),
-		Username: "default",
-		Password: os.Getenv("REDIS_PASS"),
-		DB:       0,
-	})
+	option,err:=redis.ParseURL(os.Getenv("REDIS_URL"))
+	if err!=nil{
+		log.Fatal("REDIS URL is wrong.",err)
+	}
+
+	RedisClient = redis.NewClient(option)
 
 	// Test connection
-	_, err := RedisClient.Ping(Ctx).Result()
-	if err != nil {
-		log.Fatal("❌ Redis Connection Failed: ", err)
-	}
+    ctx, cancel := context.WithTimeout(
+        context.Background(),
+        5*time.Second,
+    )
+    defer cancel()
+
+    if err := RedisClient.Ping(ctx).Err(); err != nil {
+        log.Fatal("❌ Redis Connection Failed: ", err)
+    }
 
 	log.Println("✅ Redis Connection Successful")
 }
