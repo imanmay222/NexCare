@@ -421,7 +421,7 @@ export function DoctorDashboard({ user, setUser, onLogout, language, isOnline, d
 
           <Card>
             <CardContent className="p-6 text-center">
-              <Clock className="h-8 w-8 text-orange-600 mx-auto mb-2" />
+              <Clock className="h-8 w-8 text-blue-600 mx-auto mb-2" />
               <div className="text-2xl font-bold text-gray-900">{consultations != null ? consultations.length : 0}</div>
               <div className="text-sm text-gray-600">{t.pendingConsults}</div>
             </CardContent>
@@ -429,7 +429,7 @@ export function DoctorDashboard({ user, setUser, onLogout, language, isOnline, d
 
           <Card>
             <CardContent className="p-6 text-center">
-              <CheckCircle className="h-8 w-8 text-green-600 mx-auto mb-2" />
+              <CheckCircle className="h-8 w-8 text-blue-600 mx-auto mb-2" />
               <div className="text-2xl font-bold text-gray-900">{consultations != null ? consultations.filter(c => c.status === 'completed').length : 0}</div>
               <div className="text-sm text-gray-600">{t.completedToday}</div>
             </CardContent>
@@ -437,7 +437,7 @@ export function DoctorDashboard({ user, setUser, onLogout, language, isOnline, d
 
           <Card>
             <CardContent className="p-6 text-center">
-              <Stethoscope className="h-8 w-8 text-purple-600 mx-auto mb-2" />
+              <Stethoscope className="h-8 w-8 text-blue-600 mx-auto mb-2" />
               <div className="text-2xl font-bold text-gray-900">4.8</div>
               <div className="text-sm text-gray-600">{t.avgRating}</div>
             </CardContent>
@@ -546,7 +546,7 @@ export function DoctorDashboard({ user, setUser, onLogout, language, isOnline, d
 
                     {/* The Flush Action Button */}
                     <Button
-                      className="h-9 px-6 bg-slate-900 hover:bg-slate-800 text-primary font-bold text-xs rounded-lg shadow-sm shrink-0 transition-all"
+                      className="h-9 px-6 font-bold text-xs rounded-lg shadow-sm shrink-0 transition-all"
                       onClick={searchPatientData}
                     >
                       Search
@@ -597,7 +597,7 @@ export function DoctorDashboard({ user, setUser, onLogout, language, isOnline, d
                             <span className="font-medium">{patientMedicalRecord.surgical_history}</span>
                           </div>
                         </div>
-                        <Button onClick={() => setIsClinicalProfileModalOpen(true)} className="w-full mt-4 variant-outline bg-white border-blue-200 text-blue-600 hover:bg-blue-50">
+                        <Button onClick={() => setIsClinicalProfileModalOpen(true)} className="w-full mt-4 border bg-white border-blue-200 text-blue-600 hover:bg-blue-50">
                           Edit Clinical Profile
                         </Button>
                       </CardContent>
@@ -646,7 +646,7 @@ export function DoctorDashboard({ user, setUser, onLogout, language, isOnline, d
                       </div>
                     </CardHeader>
                     <CardContent>
-                      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 divide-x divide-y md:divide-y-0">
+                      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                         {[
                           {
                             label: "Blood Pressure", value: `${patientMedicalRecord.bp?.sys || "NULL"}/${patientMedicalRecord.bp?.dia || "NULL"}`, unit: "mmHg", icon: HeartPulse, color: "text - red - 500"
@@ -657,16 +657,16 @@ export function DoctorDashboard({ user, setUser, onLogout, language, isOnline, d
                           { label: "Weight", value: `${patientMedicalRecord.weight || "NULL"}`, unit: "kg", icon: Scale, color: "text-emerald-600" },
                           { label: "Height", value: `${patientMedicalRecord.height || "NULL"}`, unit: "cm", icon: Ruler, color: "text-indigo-600" }
                         ].map((metric) => (
-                          <div key={metric.label} className="p-4 rounded-xl bg-white border border-gray-100 shadow-sm transition-hover hover:border-blue-200 mx-2">
+                          <div key={metric.label} className="p-4 rounded-xl bg-white border border-gray-100 shadow-sm transition-colors hover:border-blue-200">
                             <div className="flex items-center gap-2 mb-3">
                               <div className={`p-1.5 rounded-md ${metric.color.replace('text', 'bg')}/10`}>
                                 <metric.icon className={`h-4 w-4 ${metric.color}`} />
                               </div>
-                              <p className="text-[10px] uppercase tracking-widest font-bold text-gray-400">{metric.label}</p>
+                              <p className="text-xs uppercase tracking-widest font-bold text-gray-400">{metric.label}</p>
                             </div>
                             <div className="flex items-end gap-1">
-                              <span className="text-2xl font-black text-gray-900 leading-none">{metric.value}</span>
-                              <span className="text-[10px] text-gray-400 font-medium pb-0.5 leading-none">{metric.unit}</span>
+                              <span className="text-2xl font-bold text-gray-900 leading-none">{metric.value}</span>
+                              <span className="text-xs text-gray-400 font-medium pb-0.5 leading-none">{metric.unit}</span>
                             </div>
                           </div>
                         ))}
@@ -677,8 +677,8 @@ export function DoctorDashboard({ user, setUser, onLogout, language, isOnline, d
 
                     {/* Premium Lottie Player Container */}
                     <div className="w-72 h-72 mb-2 flex items-center justify-center relative">
-                      {/* Subtle high-end background glow beneath the animation */}
-                      <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/5 to-transparent rounded-full blur-2xl pointer-events-none" />
+                      
+                      
 
                       <DotLottieReact
                         src="/assets/lottie/not_found.json"
@@ -692,7 +692,7 @@ export function DoctorDashboard({ user, setUser, onLogout, language, isOnline, d
                     <div className="max-w-sm space-y-2">
                       <div className="flex items-center justify-center gap-2 text-slate-900">
                         <UserSearch className="h-5 w-5 text-blue-600 shrink-0" />
-                        <h3 className="text-2xl font-black uppercase tracking-tight">
+                        <h3 className="text-2xl font-bold uppercase tracking-tight">
                           {!noMedicalRecord ? "No Patient Selected" : "No Data Found"}
                         </h3>
                       </div>

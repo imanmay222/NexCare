@@ -41,36 +41,36 @@ export default function PremiumSchedule({ timeSlots, setTimeSlots }: { timeSlots
 
 
     return (
-        <div className="max-w-[1400px] mx-auto p-8 space-y-8 animate-in fade-in duration-700">
+        <div className="space-y-6">
 
 
 
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
                 {/* LEFT COLUMN: The Schedule Engine */}
-                <div className="col-span-12 lg:col-span-8 space-y-4">
+                <div className="lg:col-span-2 space-y-4">
                     {DAYS.map((day) => (
-                        <Card key={day} className="group relative overflow-hidden border-none shadow-sm hover:shadow-xl transition-all duration-300 border-l-4 border-l-transparent hover:border-l-blue-600 bg-white/80 backdrop-blur-sm">
+                        <Card key={day} className="overflow-hidden">
                             <CardContent className="p-0">
                                 <div className="flex flex-col md:flex-row items-stretch">
 
                                     {/* Day Label Area */}
-                                    <div className="w-full md:w-56 p-6 bg-slate-50/50 flex flex-row md:flex-col justify-between md:justify-center border-r border-slate-100">
-                                        <h3 className="text-xl font-bold text-slate-900">{day}</h3>
+                                    <div className="w-full md:w-56 p-6 bg-slate-50 flex flex-row md:flex-col justify-between md:justify-center border-r border-slate-100">
+                                        <h3 className="text-base font-semibold text-slate-900">{day}</h3>
                                         <div className="mt-3 hidden md:flex items-center gap-2">
-                                            <div className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-                                            <span className="text-[10px] font-bold uppercase text-slate-500">{timeSlots[day].length > 0 ? "Active" : "Closed"}</span>
+                                            <div className="h-2 w-2 rounded-full bg-green-500" />
+                                            <span className="text-xs text-slate-500">{timeSlots[day].length > 0 ? "Active" : "Closed"}</span>
                                         </div>
                                     </div>
 
-                                    <Button onClick={() => addShift(day)} variant="ghost" style={{ margin: '0 24px 0 24px' }} className="h-14 px-6 border-2 border-dashed border-slate-200 hover:border-blue-200 hover:bg-blue-50/50 text-slate-400 hover:text-blue-600 transition-all rounded-xl group">
-                                        <Plus className="h-4 w-4 mr-2 group-hover:rotate-90 transition-transform" />
-                                        <span className="text-xs font-bold uppercase tracking-wider">Add Shift</span>
+                                    <Button onClick={() => addShift(day)} variant="ghost" style={{ margin: '0 24px 0 24px' }} className="h-10 px-4 self-center border border-dashed border-slate-200 hover:border-blue-200 hover:bg-blue-50 text-slate-500 hover:text-blue-600 transition-colors rounded-lg">
+                                        <Plus className="h-4 w-4 mr-2" />
+                                        <span className="text-sm font-medium">Add Shift</span>
                                     </Button>
 
                                     {/* Slot Configuration Canvas */}
                                     {timeSlots[day].map((slot: TimeSlot, sidx) => (
-                                        <div key={slot.id} className="flex-1 px-6 pt-6 flex flex-col gap-4">
+                                        <div key={slot.id} className="flex-1 px-6 py-4 flex flex-col gap-4">
                                             {slot.start !== "Closed" ? <div style={{ padding: '6px' }} className="flex items-center justify-between gap-2 p-1.5 bg-white border border-slate-200 rounded-xl shadow-sm hover:shadow-md transition-shadow">
                                                 <div className="flex items-center gap-3 px-4 py-2 bg-slate-50 rounded-lg border border-slate-100">
                                                     <Clock className="h-4 w-4 text-blue-600" />
@@ -110,8 +110,8 @@ export default function PremiumSchedule({ timeSlots, setTimeSlots }: { timeSlots
                 </div>
 
                 {/* RIGHT COLUMN: Configuration HUD */}
-                <div className="col-span-12 lg:col-span-4 space-y-6">
-                    {/* <Card className="border-none bg-slate-900 text-white shadow-2xl overflow-hidden relative">
+                <div className="space-y-6">
+                    {/* <Card className="border-none bg-slate-900 text-white shadow-lg overflow-hidden relative">
                         <div className="absolute top-0 right-0 p-8 opacity-10">
                             <Zap className="h-32 w-32 rotate-12 fill-white" />
                         </div>
@@ -136,21 +136,21 @@ export default function PremiumSchedule({ timeSlots, setTimeSlots }: { timeSlots
                         </CardContent>
                     </Card> */}
 
-                    <Card className="border-2 border-slate-100 shadow-xl p-8 space-y-6 bg-white/50 backdrop-blur-md">
-                        <h3 className="text-sm font-black uppercase tracking-[0.2em] text-slate-400">Protocol Statistics</h3>
+                    <Card className="p-6 space-y-6">
+                        <h3 className="text-sm font-semibold text-gray-900">Protocol Statistics</h3>
                         <div className="space-y-4">
                             {[
                                 { label: "Weekly Consult Hours", value: "38.5 Hrs", icon: Activity },
                                 { label: "Average Daily Capacity", value: "14 Patients", icon: CheckCircle2 },
                             ].map((stat) => (
-                                <div key={stat.label} className="flex items-center justify-between p-4 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                                <div key={stat.label} className="flex items-center justify-between p-4 bg-white rounded-xl border border-slate-100 shadow-sm">
                                     <div className="flex items-center gap-3">
                                         <div className="p-2 bg-blue-50 rounded-lg text-blue-600">
                                             <stat.icon className="h-4 w-4" />
                                         </div>
                                         <span className="text-xs font-bold text-slate-500">{stat.label}</span>
                                     </div>
-                                    <span className="text-lg font-black text-slate-900">{stat.value}</span>
+                                    <span className="text-lg font-bold text-slate-900">{stat.value}</span>
                                 </div>
                             ))}
                         </div>
@@ -160,9 +160,9 @@ export default function PremiumSchedule({ timeSlots, setTimeSlots }: { timeSlots
                         <div className="bg-red-50 p-4 rounded-xl border border-red-100">
                             <div className="flex items-center gap-2 mb-2 text-red-600">
                                 <ShieldAlert className="h-4 w-4" />
-                                <span className="text-[10px] font-black uppercase tracking-widest">Emergency Override</span>
+                                <span className="text-sm font-semibold">Emergency Override</span>
                             </div>
-                            <p className="text-[11px] text-red-500/80 font-medium mb-4">Temporarily mark all slots as unavailable for the next 24-48 hours.</p>
+                            <p className="text-sm text-red-600 mb-4">Temporarily mark all slots as unavailable for the next 24-48 hours.</p>
                             <Button onClick={() => setIsSOSOpen(true)} variant="destructive" className="w-full h-10 font-bold tracking-tight rounded-lg">
                                 Activate SOS Block
                             </Button>

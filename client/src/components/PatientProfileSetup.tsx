@@ -45,11 +45,11 @@ export default function FirstTimeProfileModal({
 
     if (!open) return null;
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
-            <div className="bg-white w-[95%] max-w-md rounded-2xl shadow-2xl p-8 animate-in fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 ">
+            <div className="bg-white w-[95%] max-w-md rounded-xl shadow-lg p-8 animate-in fade-in">
                 {/* Header */}
                 <div className="mb-6 text-center">
-                    <h1 className="text-3xl font-bold text-gray-800">
+                    <h1 className="text-xl font-semibold text-gray-900">
                         Complete Profile
                     </h1>
                     <p className="text-gray-500 mt-2">
@@ -70,7 +70,7 @@ export default function FirstTimeProfileModal({
                             placeholder="Enter age"
                             value={formData.age}
                             onChange={handleChange}
-                            className="w-full mt-1 border rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500" required
+                            className="w-full mt-1 border rounded-md px-3 py-2 text-sm bg-white outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]" required
 
                         />
                     </div>
@@ -83,7 +83,7 @@ export default function FirstTimeProfileModal({
                             name="gender"
                             value={formData.gender}
                             onChange={handleChange}
-                            className="w-full mt-1 border rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500" required
+                            className="w-full mt-1 border rounded-md px-3 py-2 text-sm bg-white outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]" required
                         >
                             <option value="">Select Gender</option>
                             <option value="male">Male</option>
@@ -102,7 +102,7 @@ export default function FirstTimeProfileModal({
                             placeholder="Enter phone number"
                             value={formData.phn_no}
                             onChange={handleChange}
-                            className="w-full mt-1 border rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500" required
+                            className="w-full mt-1 border rounded-md px-3 py-2 text-sm bg-white outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]" required
                         />
                     </div>
                     {/* Button */}
@@ -110,7 +110,7 @@ export default function FirstTimeProfileModal({
                     <button
                         onClick={handleSubmit}
                         disabled={loading}
-                        className="w-full bg-blue-600 hover:bg-blue-700 transition-all text-white font-semibold py-3 rounded-xl mt-4"
+                        className="w-full bg-blue-600 hover:bg-blue-700 transition-colors text-white text-sm font-medium py-2 rounded-md mt-4 disabled:opacity-50"
                     >
                         {
                             loading

@@ -32,16 +32,16 @@ export default function SOSOverrideModal({ isOpen, setIsOpen }: { isOpen: boolea
 
     return (
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
-            <DialogContent className="max-w-md border-none p-0 bg-white overflow-hidden shadow-[20px_20px_0px_0px_rgba(220,38,38,0.1)]">
+            <DialogContent className="max-w-md border-none p-0 bg-white overflow-hidden ">
 
                 {/* --- DANGER HEADER --- */}
-                <div style={{ background: 'red' }} className="p-8 text-white relative overflow-hidden">
+                <div style={{ background: '#dc2626' }} className="p-6 text-white relative overflow-hidden">
                     <ShieldAlert style={{ position: 'absolute', top: '5px', left: '-10px' }} className=" h-32 w-32 opacity-20 rotate-12" />
                     <div className="relative z-10 space-y-2">
-                        <Badge className="bg-white/20 hover:bg-white/30 border-none text-white font-black px-3">
+                        <Badge className="bg-white/20 hover:bg-white/30 border-none text-white font-bold px-3">
                             PROTOCOL: EMERGENCY_OVERRIDE
                         </Badge>
-                        <DialogTitle className="text-3xl font-black uppercase tracking-tight">
+                        <DialogTitle className="text-2xl font-semibold">
                             Activate SOS Block?
                         </DialogTitle>
                         <DialogDescription className="text-red-100 font-medium leading-tight">
@@ -51,11 +51,11 @@ export default function SOSOverrideModal({ isOpen, setIsOpen }: { isOpen: boolea
                 </div>
 
 
-                <div className="p-8 space-y-6">
+                <div className="p-6 space-y-6">
                     {/* --- DURATION SELECTOR --- */}
                     <div className="space-y-4">
                         <div className="flex items-center justify-between">
-                            <span className="text-md font-black uppercase tracking-[0.2em] text-slate-400">Select Duration</span>
+                            <span className="text-sm font-medium text-slate-500">Select Duration</span>
                             <Timer className="h-4 w-4 text-slate-300" />
                         </div>
 
@@ -65,16 +65,16 @@ export default function SOSOverrideModal({ isOpen, setIsOpen }: { isOpen: boolea
                                     key={d.value}
                                     onClick={() => setDuration(d.value)}
                                     className={`
-                    flex flex-col items-start p-4 border-2 transition-all text-left
+                    flex flex-col items-start p-4 border rounded-lg transition-colors text-left cursor-pointer
                     ${duration === d.value
                                             ? "border-red-600 bg-red-50 ring-2 ring-red-600/10"
                                             : "border-slate-100 bg-white hover:border-slate-300"}
                   `}
                                 >
-                                    <span className={`font-black text-lg ${duration === d.value ? "text-red-700" : "text-slate-900"}`}>
+                                    <span className={`font-semibold text-base ${duration === d.value ? "text-red-700" : "text-slate-900"}`}>
                                         {d.label}
                                     </span>
-                                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-tight">
+                                    <span className="text-xs text-slate-500">
                                         {d.desc}
                                     </span>
                                 </button>
@@ -88,8 +88,8 @@ export default function SOSOverrideModal({ isOpen, setIsOpen }: { isOpen: boolea
                     <div className="flex gap-4 p-4 bg-amber-50 rounded-xl border border-amber-100">
                         <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0" />
                         <div className="space-y-1">
-                            <p className="text-xs font-black text-amber-900 uppercase">Warning: Patient Impact</p>
-                            <p className="text-[11px] text-amber-800/80 font-medium leading-relaxed">
+                            <p className="text-sm font-semibold text-amber-900">Warning: Patient Impact</p>
+                            <p className="text-sm text-amber-800 leading-relaxed">
                                 Activating this block will trigger automated SMS/Email notifications to patients scheduled within the next <span className="font-bold text-amber-900">{duration} hours</span>.
                             </p>
                         </div>
@@ -97,17 +97,17 @@ export default function SOSOverrideModal({ isOpen, setIsOpen }: { isOpen: boolea
                 </div>
 
                 {/* --- ACTIONS --- */}
-                <div className="p-8 pt-0 flex gap-3">
+                <div className="p-6 pt-0 flex gap-3">
                     <Button
                         variant="outline"
                         onClick={() => setIsOpen(false)}
-                        className="flex-1 h-12 border-2 border-slate-200 font-bold hover:bg-slate-50 transition-all"
+                        className="flex-1 h-10"
                     >
                         Cancel
                     </Button>
                     <Button
-                        style={{ background: 'red' }}
-                        className="flex-1 h-12 hover:bg-red-700 text-white font-black uppercase tracking-widest shadow-lg shadow-red-200"
+                        style={{ background: '#dc2626' }}
+                        className="flex-1 h-10 text-white"
                     >
                         Confirm Block
                     </Button>

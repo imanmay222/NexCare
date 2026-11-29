@@ -99,7 +99,7 @@ const inputStyle: React.CSSProperties = {
     borderRadius: 8,
     background: '#fff',
     color: '#0f172a',
-    fontSize: 12,
+    fontSize: 13,
     outline: 'none',
     boxSizing: 'border-box',
 };
@@ -107,7 +107,7 @@ const inputStyle: React.CSSProperties = {
 const labelStyle: React.CSSProperties = {
     display: 'block',
     marginBottom: 6,
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: 600,
     color: '#334155',
 };
@@ -117,7 +117,7 @@ const sectionTitleStyle: React.CSSProperties = {
     alignItems: 'center',
     gap: 7,
     marginBottom: 14,
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: 700,
     color: '#0f172a',
 };

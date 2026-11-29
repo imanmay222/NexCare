@@ -264,9 +264,8 @@ export function PatientDashboard({ user, onLogout, language, isOnline }: Patient
               </Avatar>
               <div>
                 <h1 className="text-xl font-semibold text-gray-900">{t.welcome}, {user.name}</h1>
-                <p className="text-sm text-gray-600">{user.email}</p>
-                <p className="text-sm text-gray-600">ID : {user.gen_id}</p>
-
+                <p className="text-sm text-gray-600">{user.email} • ID: {user.gen_id}</p>
+                
               </div>
             </div>
 
@@ -336,7 +335,7 @@ export function PatientDashboard({ user, onLogout, language, isOnline }: Patient
               <Card className="cursor-pointer hover:shadow-md transition-shadow"
                 onClick={() => (document.querySelector('[value="symptoms"]') as HTMLElement)?.click()}>
                 <CardContent className="p-6 text-center">
-                  <Activity className="h-8 w-8 text-green-600 mx-auto mb-3" />
+                  <Activity className="h-8 w-8 text-blue-600 mx-auto mb-3" />
                   <h3 className="font-semibold mb-2">{t.symptoms}</h3>
                   <p className="text-sm text-gray-600">AI-powered health guidance</p>
                 </CardContent>

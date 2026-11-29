@@ -518,12 +518,12 @@ export function PharmacyLocator({ user, language, isOnline }: PharmacyLocatorPro
               <p className="text-sm text-gray-600">In Nabha region</p>
             </div>
             <div className="text-center p-4 bg-green-50 rounded-lg">
-              <Package className="h-8 w-8 text-green-600 mx-auto mb-2" />
+              <Package className="h-8 w-8 text-blue-600 mx-auto mb-2" />
               <h4 className="font-medium">500+ Medicines</h4>
               <p className="text-sm text-gray-600">Real-time stock</p>
             </div>
             <div className="text-center p-4 bg-purple-50 rounded-lg">
-              <Truck className="h-8 w-8 text-purple-600 mx-auto mb-2" />
+              <Truck className="h-8 w-8 text-blue-600 mx-auto mb-2" />
               <h4 className="font-medium">Home Delivery</h4>
               <p className="text-sm text-gray-600">Within 2 hours</p>
             </div>

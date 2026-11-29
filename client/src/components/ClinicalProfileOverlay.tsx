@@ -170,15 +170,15 @@ export const EditClinicalProfile = ({ isOpen, onClose, patientId, oldHealthRecor
                     maxHeight: "90dvh",
                     overflowY: "auto",
                 }}
-                className="max-w-3xl !rounded-none border-2 border-slate-900 bg-white p-0 shadow-[8px_8px_0px_0px_rgba(15,23,42,1)]"
+                className="sm:max-w-3xl border bg-white p-0 "
             >
-                <DialogHeader className="p-6 border-b-2 border-slate-900 bg-blue-50">
+                <DialogHeader className="p-6 border-b bg-blue-50">
                     <div className="flex items-center gap-3">
-                        <div className="p-2 border-2 border-slate-900 bg-white">
+                        <div className="p-2 border rounded-lg bg-white">
                             <UserCog className="h-6 w-6 text-blue-600" />
                         </div>
                         <div>
-                            <DialogTitle className="text-2xl font-black uppercase tracking-tight">Edit Clinical Profile</DialogTitle>
+                            <DialogTitle className="text-2xl font-bold uppercase tracking-tight">Edit Clinical Profile</DialogTitle>
                             <DialogDescription className="text-slate-600 font-medium">
                                 Updating Master Records for Patient: <span className="text-blue-700 font-bold">{patientId}</span>
                             </DialogDescription>
@@ -191,14 +191,14 @@ export const EditClinicalProfile = ({ isOpen, onClose, patientId, oldHealthRecor
 
                         {/* Section 1: Basic Clinical Identity */}
                         <section className="space-y-4">
-                            <h3 className="text-sm font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
+                            <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 flex items-center gap-2">
                                 <Activity className="h-4 w-4" /> Baseline Info
                             </h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center ">
                                 <div className="space-y-2">
                                     <Label className="font-bold">Blood Group</Label>
                                     <Select value={bloodType} onValueChange={(value: string) => setBloodType(value)}>
-                                        <SelectTrigger className="!rounded-none border-2 border-slate-900 !bg-white">
+                                        <SelectTrigger className="border bg-white">
                                             <SelectValue placeholder="Select" />
                                         </SelectTrigger>
                                         <SelectContent>
@@ -210,30 +210,30 @@ export const EditClinicalProfile = ({ isOpen, onClose, patientId, oldHealthRecor
                                 </div>
                                 <div className="space-y-2 md:col-span-2">
                                     <Label className="font-bold">Gender</Label>
-                                    <Input className="!rounded-none border-2 border-slate-900" placeholder="e.g. Male, Female" value={gender} disabled />
+                                    <Input className="border" placeholder="e.g. Male, Female" value={gender} disabled />
                                 </div>
                             </div>
                         </section>
 
                         {/* Section 2: Critical Risks */}
                         <section className="space-y-4">
-                            <h3 className="text-sm font-black uppercase tracking-widest text-red-500 flex items-center gap-2 mt-2">
+                            <h3 className="text-sm font-bold uppercase tracking-widest text-red-500 flex items-center gap-2 mt-2">
                                 <ShieldAlert className="h-4 w-4" /> Medical Alerts
                             </h3>
                             <div className="grid grid-cols-1 gap-4">
                                 <div className="p-4 border-2 border-red-200 bg-red-50/30">
                                     <Label className="font-bold text-red-700">Drug Allergies</Label>
                                     <Textarea
-                                        className="mt-2 !rounded-none border-2 border-slate-900 bg-white"
+                                        className="mt-2 border bg-white"
                                         placeholder="List specific medications (e.g., Penicillin, Sulfa drugs)"
                                         value={allergyList}
                                         onChange={(e) => setAllergyList(e.target.value)}
                                     />
                                 </div>
-                                <div className="p-4 border-2 border-slate-900">
+                                <div className="p-4 border">
                                     <Label className="font-bold">Chronic Conditions</Label>
                                     <Textarea
-                                        className="mt-2 !rounded-none border-2 border-slate-900 bg-white"
+                                        className="mt-2 border bg-white"
                                         placeholder="Diabetes Type 2, Hypertension, Asthma, etc."
                                         value={chronicConditionList}
                                         onChange={(e) => setChronicConditionList(e.target.value)}
@@ -244,14 +244,14 @@ export const EditClinicalProfile = ({ isOpen, onClose, patientId, oldHealthRecor
 
                         {/* Section 3: Medication & History */}
                         <section className="space-y-4 pb-4">
-                            <h3 className="text-sm font-black uppercase tracking-widest text-slate-400 flex items-center gap-2 pt-6">
+                            <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 flex items-center gap-2 pt-6">
                                 <Pill className="h-4 w-4" /> Current Management
                             </h3>
                             <div className="space-y-4">
                                 <div className="space-y-2">
                                     <Label className="font-bold">Current Medications</Label>
                                     <Textarea
-                                        className="!rounded-none border-2 border-slate-900"
+                                        className="border"
                                         placeholder="Drug Name - Dosage - Frequency"
                                         value={currentMedicationList}
                                         onChange={(e) => setCurrentMedicationList(e.target.value)}
@@ -260,11 +260,11 @@ export const EditClinicalProfile = ({ isOpen, onClose, patientId, oldHealthRecor
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div className="space-y-2">
                                         <Label className="font-bold">Family History</Label>
-                                        <Input className="!rounded-none border-2 border-slate-900" placeholder="Cardiac issues, Cancer history..." value={familyHistoryList} onChange={(e) => setFamilyHistoryList(e.target.value)} />
+                                        <Input className="border" placeholder="Cardiac issues, Cancer history..." value={familyHistoryList} onChange={(e) => setFamilyHistoryList(e.target.value)} />
                                     </div>
                                     <div className="space-y-2">
                                         <Label className="font-bold">Surgical History</Label>
-                                        <Input className="!rounded-none border-2 border-slate-900" placeholder="Appendectomy 2018, etc." value={surgicalHistoryList} onChange={(e) => setSurgicalHistoryList(e.target.value)} />
+                                        <Input className="border" placeholder="Appendectomy 2018, etc." value={surgicalHistoryList} onChange={(e) => setSurgicalHistoryList(e.target.value)} />
                                     </div>
                                 </div>
                             </div>
@@ -273,25 +273,25 @@ export const EditClinicalProfile = ({ isOpen, onClose, patientId, oldHealthRecor
                         {/* Section for mentrual details in case of female only */}
                         {gender === "Female" && (
                             <section className="space-y-4 pb-4">
-                                <h3 className="text-sm font-black uppercase tracking-widest text-slate-400 flex items-center gap-2 pt-6">
+                                <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 flex items-center gap-2 pt-6">
                                     <Pill className="h-4 w-4" /> Menstrual Details
                                 </h3>
                                 <div className="space-y-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div className="space-y-2">
                                         <Label className="font-bold">Last Menstrual Period</Label>
-                                        <Input className="!rounded-none border-2 border-slate-900" placeholder="e.g. 2023-10-01" value={lmp.split("T")[0]} onChange={(e) => setLMP(e.target.value)} />
+                                        <Input className="border" placeholder="e.g. 2023-10-01" value={lmp.split("T")[0]} onChange={(e) => setLMP(e.target.value)} />
                                     </div>
                                     <div className="space-y-2">
                                         <Label className="font-bold">Menarche (years)</Label>
-                                        <Input className="!rounded-none border-2 border-slate-900" type="number" placeholder="e.g. 10 years" value={menstrualHistoryList.menarche} onChange={(e) => setMenstrualHistoryList({ ...menstrualHistoryList, menarche: e.target.value })} />
+                                        <Input className="border" type="number" placeholder="e.g. 10 years" value={menstrualHistoryList.menarche} onChange={(e) => setMenstrualHistoryList({ ...menstrualHistoryList, menarche: e.target.value })} />
                                     </div>
                                     <div className="space-y-2">
                                         <Label className="font-bold">Amount (pads/day)</Label>
-                                        <Input className="!rounded-none border-2 border-slate-900" type="number" placeholder="e.g. 2 pads/day" value={menstrualHistoryList.amount} onChange={(e) => setMenstrualHistoryList({ ...menstrualHistoryList, amount: e.target.value })} />
+                                        <Input className="border" type="number" placeholder="e.g. 2 pads/day" value={menstrualHistoryList.amount} onChange={(e) => setMenstrualHistoryList({ ...menstrualHistoryList, amount: e.target.value })} />
                                     </div>
                                     {/* <div className="space-y-2">
                                         <Label className="font-bold">Flow</Label>
-                                        <Input className="!rounded-none border-2 border-slate-900" placeholder="e.g. light, moderate, heavy" value={menstrualHistoryList.flow} onChange={(e) => setMenstrualHistoryList({ ...menstrualHistoryList, flow: e.target.value })} />
+                                        <Input className="border" placeholder="e.g. light, moderate, heavy" value={menstrualHistoryList.flow} onChange={(e) => setMenstrualHistoryList({ ...menstrualHistoryList, flow: e.target.value })} />
                                     </div> */}
                                     <div className="space-y-2">
                                         <Label className="font-bold">
@@ -305,16 +305,16 @@ export const EditClinicalProfile = ({ isOpen, onClose, patientId, oldHealthRecor
                                                 flow: value
                                             })}
                                         >
-                                            <SelectTrigger className="h-12 !rounded-none border-2 border-slate-900 !bg-white font-bold text-sm focus:ring-2 focus:ring-blue-600 outline-none">
+                                            <SelectTrigger className="h-12 border bg-white font-bold text-sm focus:ring-2 focus:ring-blue-600 outline-none">
                                                 <SelectValue placeholder="Select flow matrix" />
                                             </SelectTrigger>
 
-                                            <SelectContent className="!rounded-none border-2 border-slate-900 bg-white">
+                                            <SelectContent className="border bg-white">
                                                 {['Light', 'Moderate', 'Heavy', 'Spotting'].map((intensity) => (
                                                     <SelectItem
                                                         key={intensity}
                                                         value={intensity}
-                                                        className="!rounded-none font-bold hover:bg-slate-100 focus:bg-slate-100 cursor-pointer capitalize"
+                                                        className="font-bold hover:bg-slate-100 focus:bg-slate-100 cursor-pointer capitalize"
                                                     >
                                                         {intensity}
                                                     </SelectItem>
@@ -324,7 +324,7 @@ export const EditClinicalProfile = ({ isOpen, onClose, patientId, oldHealthRecor
                                     </div>
                                     <div className="space-y-2">
                                         <Label className="font-bold">Duration (days)</Label>
-                                        <Input className="!rounded-none border-2 border-slate-900" type="number" placeholder="e.g. 5 days" value={menstrualHistoryList.duration} onChange={(e) => setMenstrualHistoryList({ ...menstrualHistoryList, duration: e.target.value })} />
+                                        <Input className="border" type="number" placeholder="e.g. 5 days" value={menstrualHistoryList.duration} onChange={(e) => setMenstrualHistoryList({ ...menstrualHistoryList, duration: e.target.value })} />
                                     </div>
                                     <div className="space-y-2">
                                         <Label className="font-bold">Regularity</Label>
@@ -335,16 +335,16 @@ export const EditClinicalProfile = ({ isOpen, onClose, patientId, oldHealthRecor
                                                 regularity: value
                                             })}
                                         >
-                                            <SelectTrigger className="h-12 !rounded-none border-2 border-slate-900 !bg-white font-bold text-sm focus:ring-2 focus:ring-blue-600 outline-none">
+                                            <SelectTrigger className="h-12 border bg-white font-bold text-sm focus:ring-2 focus:ring-blue-600 outline-none">
                                                 <SelectValue placeholder="Select regularity" />
                                             </SelectTrigger>
 
-                                            <SelectContent className="!rounded-none border-2 border-slate-900 bg-white">
+                                            <SelectContent className="border bg-white">
                                                 {['Regular', 'Irregular'].map((intensity) => (
                                                     <SelectItem
                                                         key={intensity}
                                                         value={intensity}
-                                                        className="!rounded-none font-bold hover:bg-slate-100 focus:bg-slate-100 cursor-pointer capitalize"
+                                                        className="font-bold hover:bg-slate-100 focus:bg-slate-100 cursor-pointer capitalize"
                                                     >
                                                         {intensity}
                                                     </SelectItem>
@@ -354,11 +354,11 @@ export const EditClinicalProfile = ({ isOpen, onClose, patientId, oldHealthRecor
                                     </div>
                                     <div className="space-y-2">
                                         <Label className="font-bold">Cycle Length (days)</Label>
-                                        <Input className="!rounded-none border-2 border-slate-900" type="number" placeholder="e.g. 28" value={menstrualHistoryList.cycle_length} onChange={(e) => setMenstrualHistoryList({ ...menstrualHistoryList, cycle_length: e.target.value })} />
+                                        <Input className="border" type="number" placeholder="e.g. 28" value={menstrualHistoryList.cycle_length} onChange={(e) => setMenstrualHistoryList({ ...menstrualHistoryList, cycle_length: e.target.value })} />
                                     </div>
                                     <div className="space-y-2">
                                         <Label className="font-bold">Associated Symptoms (if any)</Label>
-                                        <Input className="!rounded-none border-2 border-slate-900" placeholder="e.g. cramps, bloating" value={menstrualHistoryList.associated_symptoms} onChange={(e) => setMenstrualHistoryList({ ...menstrualHistoryList, associated_symptoms: e.target.value })} />
+                                        <Input className="border" placeholder="e.g. cramps, bloating" value={menstrualHistoryList.associated_symptoms} onChange={(e) => setMenstrualHistoryList({ ...menstrualHistoryList, associated_symptoms: e.target.value })} />
                                     </div>
                                 </div>
                             </section>
@@ -366,19 +366,19 @@ export const EditClinicalProfile = ({ isOpen, onClose, patientId, oldHealthRecor
                     </div>
                 </div>
 
-                <DialogFooter className="p-6 border-t-2 border-slate-900 bg-slate-50">
+                <DialogFooter className="p-6 border-t bg-slate-50">
                     <Button
                         variant="ghost"
                         onClick={onClose}
-                        className="!rounded-none font-bold text-slate-500 hover:bg-slate-200"
+                        className="font-bold text-slate-500 hover:bg-slate-200"
                     >
                         Discard
                     </Button>
                     <Button
                         className="
-              !bg-blue-600 !text-white !rounded-none font-black uppercase !px-10 border-2 border-slate-900
-              shadow-[4px_4px_0px_0px_rgba(15,23,42,1)]
-              hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px]
+              px-6
+              
+              
               transition-all
             "
                         onClick={updateClinicalProfile}

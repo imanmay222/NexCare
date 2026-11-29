@@ -819,7 +819,7 @@ export default function ConsultationRoom({
             {/* Root container */}
             <div style={{
                 position: 'fixed', inset: 0, display: 'flex', flexDirection: 'column',
-                background: 'linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%)',
+                background: '#f8fafc',
                 fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
                 overflow: 'hidden',
             }}>

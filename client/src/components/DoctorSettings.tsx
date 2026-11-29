@@ -625,7 +625,7 @@ export function DoctorSettings({ user, setUser, data, setData }: DoctorSettingsP
                                 </div>
 
                                 <div className="space-y-4">
-                                    <Label className="text-sm font-black font-bold tracking-widest text-slate-500">
+                                    <Label className="text-sm font-bold font-bold tracking-widest text-slate-500">
                                         Fluent Languages
                                     </Label>
 
@@ -636,7 +636,7 @@ export function DoctorSettings({ user, setUser, data, setData }: DoctorSettingsP
                                             return (
                                                 <div
                                                     key={langValue}
-                                                    className="flex text-black px-4 py-2 rounded-full border-2 border-slate-900 items-center justify-center"
+                                                    className="flex text-black px-4 py-2 rounded-full border items-center justify-center"
                                                 >
                                                     <span className="text-sm truncate max-w-[140px]">{langLabel}</span>
                                                     <button
@@ -645,7 +645,7 @@ export function DoctorSettings({ user, setUser, data, setData }: DoctorSettingsP
                                                             const updated = profileForm.languages.filter((l: string) => l !== langValue);
                                                             setProfileForm({ ...profileForm, languages: updated });
                                                         }}
-                                                        className="hover:bg-blue-700 rounded-full p-0.5 transition-colors"
+                                                        className="hover:bg-gray-100 rounded-full p-0.5 transition-colors"
                                                     >
                                                         <X className="h-4 w-4 ml-2" />
                                                     </button>
@@ -660,7 +660,7 @@ export function DoctorSettings({ user, setUser, data, setData }: DoctorSettingsP
                                             <Button
                                                 variant="outline"
                                                 type="button"
-                                                className="w-full h-12 justify-between !rounded-none border-2 border-slate-900 bg-white shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] data-[state=open]:shadow-none data-[state=open]:translate-x-[1px] data-[state=open]:translate-y-[1px] transition-all"
+                                                className="w-full h-12 justify-between border bg-white transition-all"
                                             >
                                                 <div className="flex items-center gap-2">
                                                     <Globe2 className="h-4 w-4 text-blue-600" />
@@ -676,19 +676,19 @@ export function DoctorSettings({ user, setUser, data, setData }: DoctorSettingsP
                                             side="bottom"
                                             align="start"
                                             sideOffset={8}
-                                            className="z-[9999] w-full p-0 !rounded-none border-2 border-slate-900 shadow-[8px_8px_0px_0px_rgba(15,23,42,1)]"
+                                            className="z-[9999] w-full p-0 border "
                                         >
-                                            <Command className="!rounded-none bg-white">
-                                                <div className="flex items-center border-b-2 border-slate-900 px-3 bg-slate-50">
+                                            <Command className="bg-white">
+                                                <div className="flex items-center border-b px-3 bg-slate-50">
                                                     <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
                                                     <CommandInput
                                                         placeholder="Search languages..."
-                                                        className="h-11 font-bold !border-none !ring-0"
+                                                        className="h-11 font-bold border-none"
                                                     />
                                                 </div>
                                                 <div className="max-h-[70vh] overflow-auto">
                                                     <CommandList>
-                                                        <CommandEmpty className="py-6 text-center text-xs font-black uppercase text-slate-400">
+                                                        <CommandEmpty className="py-6 text-center text-xs font-bold uppercase text-slate-400">
                                                             No results found.
                                                         </CommandEmpty>
                                                         <CommandGroup className="p-2">
@@ -704,18 +704,18 @@ export function DoctorSettings({ user, setUser, data, setData }: DoctorSettingsP
                                                                             setProfileForm({ ...profileForm, languages: updated });
                                                                         }}
                                                                         className={`
-                                                                        flex items-center justify-between py-3 mb-1 cursor-pointer !rounded-none
-                                                                        ${isSelected ? "!bg-blue-600 !text-white" : "hover:!bg-slate-100"}
+                                                                        flex items-center justify-between py-3 mb-1 cursor-pointer 
+                                                                        ${isSelected ? "bg-blue-50 text-blue-800" : "hover:bg-slate-100"}
                                                                         `}
                                                                     >
-                                                                        <span className="font-black uppercase tracking-tight text-xs">
+                                                                        <span className="font-medium text-sm">
                                                                             {lang.label}
                                                                         </span>
                                                                         <div className={`
-                                                                            h-5 w-5 border-2 border-slate-900 flex items-center justify-center
+                                                                            h-5 w-5 border rounded flex items-center justify-center
                                                                             ${isSelected ? "bg-white" : "bg-transparent"}
                                                                             `}>
-                                                                            {isSelected && <Check className="h-3 w-3 text-blue-600 stroke-[4px]" />}
+                                                                            {isSelected && <Check className="h-3 w-3 text-blue-600 " />}
                                                                         </div>
                                                                     </CommandItem>
                                                                 );

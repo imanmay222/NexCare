@@ -4,13 +4,14 @@ import (
 	"context"
 	"fmt"
 	conn "nexcare/backend/config"
+	"os"
 	"time"
 
 	"github.com/gin-gonic/gin"
 	"github.com/golang-jwt/jwt/v5"
 )
 
-var SecretKey = []byte("nexcare__secret__key") //store this in the .env file.
+var SecretKey = []byte(os.Getenv("JWT_SECRET_KEY"))
 
 func GenerateJWT(userid string, email string) (string, error) {
 	claims := jwt.MapClaims{

@@ -27,25 +27,25 @@ export const ToastProvider = ({ children }: { children: ReactNode }) => {
                 >
                     <div
                         style={{ pointerEvents: 'auto' }}
-                        className="w-full max-w-md shadow-2xl animate-in slide-in-from-top duration-300"
+                        className="w-full max-w-md shadow-lg animate-in slide-in-from-top duration-300"
                     >
                         <div
-                            style={{ backgroundColor: toast.isSuccess ? '#059669' : '#be123c', opacity: 1, borderRadius: '25px' }}
+                            style={{ backgroundColor: toast.isSuccess ? '#059669' : '#be123c', opacity: 1, borderRadius: '12px' }}
                             className={`
-                                flex items-center justify-between p-4 rounded-2xl border-2
+                                flex items-center justify-between gap-3 p-4 rounded-xl
                                 ${toast.isSuccess
-                                    ? "bg-emerald-600 border-emerald-400 text-white"
-                                    : "bg-rose-700 border-rose-500 text-white"}
+                                    ? "text-white"
+                                    : "text-white"}
                         `}
                         >
                             <div className="flex items-center space-x-3">
                                 {toast.isSuccess ? (
-                                    <CheckCircle2 className="h-6 w-6 text-emerald-100" />
+                                    <CheckCircle2 className="h-5 w-5 text-emerald-100" />
                                 ) : (
-                                    <AlertCircle className="h-6 w-6 text-rose-100" />
+                                    <AlertCircle className="h-5 w-5 text-rose-100" />
                                 )}
                                 <div>
-                                    <p className="font-bold text-xs uppercase tracking-widest opacity-80">
+                                    <p className="font-semibold text-xs opacity-80">
                                         {toast.isSuccess ? "Success" : "Error"}
                                     </p>
                                     <p className="text-sm font-medium">{toast.message}</p>

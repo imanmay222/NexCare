@@ -875,17 +875,17 @@ export function HealthRecords({ user, language, isOnline }: HealthRecordsProps) 
                         <div className="font-semibold">{vital.heartRate} bpm</div>
                       </div>
                       <div className="text-center p-3 bg-orange-50 rounded">
-                        <Calendar className="h-6 w-6 text-orange-600 mx-auto mb-2" />
+                        <Calendar className="h-6 w-6 text-blue-600 mx-auto mb-2" />
                         <div className="text-sm text-gray-600">Temperature</div>
                         <div className="font-semibold">{vital.temperature}</div>
                       </div>
                       <div className="text-center p-3 bg-green-50 rounded">
-                        <User className="h-6 w-6 text-green-600 mx-auto mb-2" />
+                        <User className="h-6 w-6 text-blue-600 mx-auto mb-2" />
                         <div className="text-sm text-gray-600">Weight</div>
                         <div className="font-semibold">{vital.weight}</div>
                       </div>
                       <div className="text-center p-3 bg-purple-50 rounded">
-                        <User className="h-6 w-6 text-purple-600 mx-auto mb-2" />
+                        <User className="h-6 w-6 text-blue-600 mx-auto mb-2" />
                         <div className="text-sm text-gray-600">Height</div>
                         <div className="font-semibold">{vital.height}</div>
                       </div>
@@ -913,7 +913,7 @@ export function HealthRecords({ user, language, isOnline }: HealthRecordsProps) 
         }}
       >
         <DialogContent
-          className="!top-1/2 !left-1/2 !-translate-x-1/2 !-translate-y-1/2 !rounded-2xl !border-slate-200 !bg-slate-100 !shadow-2xl"
+          className="rounded-xl border-slate-200 bg-slate-100 shadow-lg"
           style={{
             display: 'flex',
             flexDirection: 'column',
@@ -959,8 +959,8 @@ export function HealthRecords({ user, language, isOnline }: HealthRecordsProps) 
                   <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
                     <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
                       <div>
-                        <p className="text-2xl font-extrabold tracking-tight text-blue-800">NexCare</p>
-                        <p className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+                        <p className="text-2xl font-bold tracking-tight text-blue-800">NexCare</p>
+                        <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
                           Digital prescription
                         </p>
                       </div>
@@ -1104,7 +1104,7 @@ function PrescriptionViewSection({
 }) {
   return (
     <section className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-      <h3 className="mb-4 flex items-center gap-2 border-b border-slate-100 pb-3 text-xs font-bold uppercase tracking-[0.12em] text-slate-700">
+      <h3 className="mb-4 flex items-center gap-2 border-b border-slate-100 pb-3 text-xs font-bold uppercase tracking-wide text-slate-700">
         <span className="h-4 w-1 rounded-full bg-blue-700" />
         {title}
       </h3>

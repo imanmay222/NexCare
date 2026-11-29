@@ -280,7 +280,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-green-50">
+    <div className="min-h-screen bg-gray-50">
       {isLoading && <LoadingOverlay />}
       {/* Header */}
       <header className="bg-white shadow-sm border-b">
@@ -288,10 +288,10 @@ export default function App() {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <div className="p-2 bg-blue-600 rounded-lg">
-                <Heart className="h-8 w-8 text-white" />
+                <Heart className="h-6 w-6 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">
+                <h1 className="text-xl font-semibold text-gray-900">
                   {t.title}
                 </h1>
                 <p className="text-sm text-gray-600">
@@ -377,7 +377,7 @@ export default function App() {
 
         {/* Hero Section */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center space-x-2 bg-green-100 text-green-800 px-4 py-2 rounded-full mb-6">
+          <div className="inline-flex items-center space-x-2 bg-blue-100 text-blue-800 px-4 py-2 rounded-full mb-6">
             <MapPin className="h-5 w-5" />
             <span className="font-medium">
               Serving 173 villages around Nabha, Punjab
@@ -397,7 +397,7 @@ export default function App() {
             {language === "en" &&
               "Get medical consultations, check medicine availability, and access your health records - even when offline."}
             {language === "hi" &&
-              "चिकित्सा परामर्श प्राप्त करें, दवा की उप��ब्धता जांचें, और अपने स्वास्थ्य रिकॉर्ड तक पहुंचें - यहां तक कि ऑफलाइन भी।"}
+              "चिकित्सा परामर्श प्राप्त करें, दवा की उपलब्धता जांचें, और अपने स्वास्थ्य रिकॉर्ड तक पहुंचें - यहां तक कि ऑफलाइन भी।"}
             {language === "pa" &&
               "ਮੈਡੀਕਲ ਸਲਾਹ ਲਓ, ਦਵਾਈਆਂ ਦੀ ਉਪਲਬਧਤਾ ਦੀ ਜਾਂਚ ਕਰੋ, ਅਤੇ ਆਪਣੇ ਸਿਹਤ ਰਿਕਾਰਡਾਂ ਤੱਕ ਪਹੁੰਚ ਕਰੋ - ਔਫਲਾਈਨ ਵੀ।"}
           </p>
@@ -419,7 +419,7 @@ export default function App() {
 
           <Card>
             <CardContent className="p-6 text-center">
-              <MapPin className="h-8 w-8 text-green-600 mx-auto mb-2" />
+              <MapPin className="h-8 w-8 text-blue-600 mx-auto mb-2" />
               <div className="text-2xl font-bold text-gray-900">
                 173
               </div>
@@ -431,7 +431,7 @@ export default function App() {
 
           <Card>
             <CardContent className="p-6 text-center">
-              <Clock className="h-8 w-8 text-orange-600 mx-auto mb-2" />
+              <Clock className="h-8 w-8 text-blue-600 mx-auto mb-2" />
               <div className="text-2xl font-bold text-gray-900">
                 24/7
               </div>
@@ -443,7 +443,7 @@ export default function App() {
 
           <Card>
             <CardContent className="p-6 text-center">
-              <Activity className="h-8 w-8 text-purple-600 mx-auto mb-2" />
+              <Activity className="h-8 w-8 text-blue-600 mx-auto mb-2" />
               <div className="text-2xl font-bold text-gray-900">
                 31%
               </div>
@@ -463,7 +463,7 @@ export default function App() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <Card>
               <CardHeader>
-                <Smartphone className="h-10 w-10 text-blue-600 mb-2" />
+                <Smartphone className="h-8 w-8 text-blue-600 mb-2" />
                 <CardTitle>Video Consultations</CardTitle>
                 <CardDescription>
                   Low-bandwidth video calls with automatic
@@ -474,7 +474,7 @@ export default function App() {
 
             <Card>
               <CardHeader>
-                <Shield className="h-10 w-10 text-green-600 mb-2" />
+                <Shield className="h-8 w-8 text-blue-600 mb-2" />
                 <CardTitle>Offline Health Records</CardTitle>
                 <CardDescription>
                   Access your medical history and prescriptions
@@ -485,7 +485,7 @@ export default function App() {
 
             <Card>
               <CardHeader>
-                <Activity className="h-10 w-10 text-purple-600 mb-2" />
+                <Activity className="h-8 w-8 text-blue-600 mb-2" />
                 <CardTitle>AI Symptom Checker</CardTitle>
                 <CardDescription>
                   Preliminary health guidance in Punjabi and
@@ -496,7 +496,7 @@ export default function App() {
 
             <Card>
               <CardHeader>
-                <Heart className="h-10 w-10 text-red-600 mb-2" />
+                <Heart className="h-8 w-8 text-blue-600 mb-2" />
                 <CardTitle>Medicine Availability</CardTitle>
                 <CardDescription>
                   Real-time updates on drug stock at local
@@ -507,7 +507,7 @@ export default function App() {
 
             <Card>
               <CardHeader>
-                <Languages className="h-10 w-10 text-orange-600 mb-2" />
+                <Languages className="h-8 w-8 text-blue-600 mb-2" />
                 <CardTitle>Multilingual Support</CardTitle>
                 <CardDescription>
                   Available in Punjabi, Hindi, and English with
@@ -518,7 +518,7 @@ export default function App() {
 
             <Card>
               <CardHeader>
-                <Phone className="h-10 w-10 text-teal-600 mb-2" />
+                <Phone className="h-8 w-8 text-blue-600 mb-2" />
                 <CardTitle>IVR & SMS Support</CardTitle>
                 <CardDescription>
                   Works on feature phones through voice calls
@@ -542,8 +542,8 @@ export default function App() {
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="text-center p-6 bg-blue-50 rounded-lg">
-                <Smartphone className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+              <div className="text-center p-6 bg-gray-50 rounded-lg">
+                <Smartphone className="h-8 w-8 text-blue-600 mx-auto mb-4" />
                 <h3 className="font-semibold mb-2">
                   Mobile App
                 </h3>
@@ -555,8 +555,8 @@ export default function App() {
                 </Badge>
               </div>
 
-              <div className="text-center p-6 bg-green-50 rounded-lg">
-                <Phone className="h-12 w-12 text-green-600 mx-auto mb-4" />
+              <div className="text-center p-6 bg-gray-50 rounded-lg">
+                <Phone className="h-8 w-8 text-blue-600 mx-auto mb-4" />
                 <h3 className="font-semibold mb-2">
                   IVR Hotline
                 </h3>
@@ -568,8 +568,8 @@ export default function App() {
                 </Badge>
               </div>
 
-              <div className="text-center p-6 bg-purple-50 rounded-lg">
-                <MessageSquare className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+              <div className="text-center p-6 bg-gray-50 rounded-lg">
+                <MessageSquare className="h-8 w-8 text-blue-600 mx-auto mb-4" />
                 <h3 className="font-semibold mb-2">
                   SMS Service
                 </h3>
@@ -599,7 +599,7 @@ export default function App() {
               Improving healthcare access for rural communities
               in Punjab
             </p>
-            <div className="flex justify-center space-x-6 text-sm text-gray-400">
+            <div className="flex flex-wrap justify-center gap-4 text-sm text-gray-400">
               <span>Emergency: 102</span>
               <span>Support: +91-XXX-XXX-XXXX</span>
               <span>Available 24/7</span>

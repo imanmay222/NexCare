@@ -209,7 +209,7 @@ export function ConsultationModal({ isOpen, onClose, appointment, user, language
             ) : isConnected ? (
               <>
                 {/* Doctor's Video */}
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-900 to-purple-900 flex items-center justify-center">
+                <div className="absolute inset-0 bg-gray-900 flex items-center justify-center">
                   {appointment.type === 'video' && videoEnabled ? (
                     <div className="text-center text-white">
                       <Avatar className="h-24 w-24 mx-auto mb-4">

@@ -352,7 +352,7 @@ export function PharmacyDashboard({ user, onLogout, language, isOnline }: Pharma
 
           <Card>
             <CardContent className="p-6 text-center">
-              <Clock className="h-8 w-8 text-purple-600 mx-auto mb-2" />
+              <Clock className="h-8 w-8 text-blue-600 mx-auto mb-2" />
               <div className="text-2xl font-bold text-gray-900">
                 {orders.filter(o => o.status === 'pending').length}
               </div>
@@ -362,7 +362,7 @@ export function PharmacyDashboard({ user, onLogout, language, isOnline }: Pharma
 
           <Card>
             <CardContent className="p-6 text-center">
-              <DollarSign className="h-8 w-8 text-green-600 mx-auto mb-2" />
+              <DollarSign className="h-8 w-8 text-blue-600 mx-auto mb-2" />
               <div className="text-2xl font-bold text-gray-900">₹2,450</div>
               <div className="text-sm text-gray-600">{t.todaySales}</div>
             </CardContent>

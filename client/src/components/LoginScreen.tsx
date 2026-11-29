@@ -4,7 +4,7 @@ import { Input } from './ui/input';
 import { Label } from './ui/label';
 import { RadioGroup, RadioGroupItem } from './ui/radio-group';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
-import { User, Stethoscope, Building2, Phone, Shield } from 'lucide-react';
+import { User, Stethoscope, Building2, Mail, Shield } from 'lucide-react';
 import { useError } from './ui/Toast';
 
 
@@ -230,7 +230,7 @@ export function LoginScreen({ onLogin, language, setLanguage, isLoading, setIsLo
         <div className="space-y-2">
           <Label htmlFor="email">{t.email}</Label>
           <div className="relative">
-            <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
             <Input
               id="email"
               type="email"
@@ -248,7 +248,7 @@ export function LoginScreen({ onLogin, language, setLanguage, isLoading, setIsLo
             {(['patient', 'doctor', 'pharmacy'] as const).map((roleOption) => {
               const Icon = roleIcons[roleOption];
               return (
-                <div key={roleOption} className="flex items-center space-x-2 p-3 border rounded-lg hover:bg-gray-50">
+                <div key={roleOption} className={`flex items-center space-x-2 p-3 border rounded-lg transition-colors ${role === roleOption ? 'border-blue-500 bg-blue-50' : 'hover:bg-gray-50'}`}>
                   <RadioGroupItem value={roleOption} id={roleOption} />
                   <Icon className="h-4 w-4 text-gray-600" />
                   <Label htmlFor={roleOption} className="flex-1 cursor-pointer">
@@ -276,7 +276,7 @@ export function LoginScreen({ onLogin, language, setLanguage, isLoading, setIsLo
         <div className="space-y-2">
           <Label htmlFor="email">{t.email}</Label>
           <div className="relative">
-            <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
             <Input
               id="email"
               type="email"
@@ -290,7 +290,7 @@ export function LoginScreen({ onLogin, language, setLanguage, isLoading, setIsLo
 
         {/* Get OTP Button */}
         <div className="flex w-full">
-          <Button className="ml-auto mt-4" onClick={(e: any) => getOTP(e)} disabled={isLoading || (isOtpSent && !isReSendOtp)}>
+          <Button className="w-full mt-4" onClick={(e: any) => getOTP(e)} disabled={isLoading || (isOtpSent && !isReSendOtp)}>
             {isReSendOtp ? "Re-send OTP" : "Get OTP"}
           </Button>
         </div>
@@ -331,7 +331,7 @@ export function LoginScreen({ onLogin, language, setLanguage, isLoading, setIsLo
                     document.getElementById(`otp-${index - 1}`)?.focus();
                   }
                 }}
-                className="w-12 h-12 text-center text-lg font-bold border rounded-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all bg-white"
+                className="w-12 h-12 text-center text-lg font-bold border rounded-md focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] outline-none transition-all bg-white"
               />
             ))}
           </div>
